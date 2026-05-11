@@ -1,0 +1,24 @@
+{
+  "nodes": [
+    { "name": "frontend", "kind": "service", "publicExposed": true },
+    { "name": "api", "kind": "service" },
+    {
+      "name": "auth",
+      "kind": "service",
+      "vulnerabilities": [
+        { "file": "auth.ts", "severity": "high", "message": "sql injection" }
+      ]
+    },
+    { "name": "users", "kind": "service" },
+    { "name": "db", "kind": "rds" },
+    { "name": "queue", "kind": "sqs" },
+    { "name": "isolated", "kind": "service", "publicExposed": true }
+  ],
+  "edges": [
+    { "from": "frontend", "to": ["api"] },
+    { "from": "api", "to": ["auth", "users"] },
+    { "from": "auth", "to": "db" },
+    { "from": "users", "to": ["db", "queue"] },
+    { "from": "queue", "to": "users" }
+  ]
+}

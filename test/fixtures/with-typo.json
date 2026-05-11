@@ -1,0 +1,9 @@
+{
+  "nodes": [
+    { "name": "a", "kind": "service" },
+    { "name": "b", "kind": "service" }
+  ],
+  "edges": [
+    { "from": "a", "to": ["b", "ghost"] }
+  ]
+}
